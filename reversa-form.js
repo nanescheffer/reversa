@@ -7,7 +7,7 @@ document.head.append(style);
 const d=document.createElement('dialog');
 d.className='rv-dialog';
 d.setAttribute('aria-labelledby','rv-title');
-d.innerHTML='<button class="rv-close" type="button" aria-label="Fechar">×</button><small>● REVERSA / CONTATO</small><h2 id="rv-title">Vamos conversar?</h2><p>Ficou com alguma dúvida sobre a REVERSA? Me conte um pouco sobre seu trabalho e o que gostaria de esclarecer.</p><form>'+field('nome','Nome','text','Seu nome')+field('email','E-mail','email','Seu e-mail')+field('whatsapp','WhatsApp com DDD','tel','(00) 00000-0000')+field('trabalho','Qual é o seu trabalho?','text','Ex.: ceramista, artista visual, designer de joias')+field('instagram','Instagram profissional','text','@')+'<label class="rv-choice"><input type="checkbox" name="sem_instagram">Não tenho Instagram profissional</label><label class="rv-field">O que você gostaria de esclarecer sobre a REVERSA?<textarea name="duvida" required maxlength="3000" rows="3" placeholder="Escreva aqui sua dúvida."></textarea></label><button class="rv-submit" type="submit" disabled>Enviar minha dúvida</button><p role="status" class="rv-status"></p><p class="rv-privacy"><small>Responderei à sua dúvida pelo e-mail cadastrado. Utilizarei seus dados exclusivamente para contato sobre a REVERSA.</small></p></form><p class="rv-success" role="status" hidden>Recebi sua dúvida. Responderei pelo e-mail que você informou.</p>';
+d.innerHTML='<button class="rv-close" type="button" aria-label="Fechar">×</button><div class="rv-intro"><small>● REVERSA / CONTATO</small><h2 id="rv-title">Vamos conversar?</h2><p>Ficou com alguma dúvida sobre a REVERSA? Me conte um pouco sobre seu trabalho e o que gostaria de esclarecer.</p></div><form>'+field('nome','Nome','text','Seu nome')+field('email','E-mail','email','Seu e-mail')+field('whatsapp','WhatsApp com DDD','tel','(00) 00000-0000')+field('trabalho','Qual é o seu trabalho?','text','Ex.: ceramista, artista visual, designer de joias')+field('instagram','Instagram profissional','text','@')+'<label class="rv-choice"><input type="checkbox" name="sem_instagram">Não tenho Instagram profissional</label><label class="rv-field">O que você gostaria de esclarecer sobre a REVERSA?<textarea name="duvida" required maxlength="3000" rows="3" placeholder="Escreva aqui sua dúvida."></textarea></label><button class="rv-submit" type="submit" disabled>Enviar minha dúvida</button><p role="status" class="rv-status"></p><p class="rv-privacy"><small>Responderei à sua dúvida pelo e-mail cadastrado. Utilizarei seus dados exclusivamente para contato sobre a REVERSA.</small></p></form><div class="rv-success" role="status" hidden><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0f3b33" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg><h2 id="rv-success-title">Recebi sua mensagem!</h2><p>Obrigada pelo interesse na REVERSA. Em breve, responderei à sua dúvida pelo e-mail informado.</p><button class="rv-submit rv-return" type="button" style="margin-top:24px">Voltar à página</button></div>';
 document.body.append(d);
 const f=d.querySelector('form'),b=f.querySelector('.rv-submit'),status=f.querySelector('.rv-status');
 let busy=false,id=crypto.randomUUID(),sent=false;
@@ -27,11 +27,12 @@ sync();
 let previousOverflow='';
 const open=()=>{if(!d.open){previousOverflow=document.body.style.overflow;d.showModal();document.body.style.overflow='hidden';}};
 d.querySelector('.rv-close').onclick=()=>d.close();
+d.querySelector('.rv-return').onclick=()=>d.close();
 d.addEventListener('close',()=>document.body.style.overflow=previousOverflow);
 for(const target of document.querySelectorAll('#checkout .cta[data-checkout],.fecho .cta[data-checkout]')){
  const x=document.createElement('button');
  x.type='button';x.className='rv-open';
- x.textContent='Tenho dúvidas antes de contratar';
+ x.textContent=target.closest('.fecho')?'Tenho dúvidas':'Tenho dúvidas antes de contratar';
  x.onclick=open;target.after(x);
 }
 for(const a of document.querySelectorAll('a[href*="nanescheffer.wixforms.com"],[data-reversa-duvidas]')){
@@ -50,7 +51,7 @@ f.addEventListener('submit',async e=>{
  const r=await fetch(endpoint,{method:'POST',body:JSON.stringify(p),redirect:'follow'});
  const j=await r.json();
  if(!r.ok||!j.ok)throw Error('Falha no registro');
- sent=true;f.hidden=true;d.querySelector('.rv-success').hidden=false;d.scrollTop=0;
+ sent=true;f.hidden=true;d.querySelector('.rv-intro').hidden=true;d.querySelector('.rv-success').hidden=false;d.setAttribute('aria-labelledby','rv-success-title');d.scrollTop=0;d.querySelector('.rv-return').focus();
  window.dataLayer=window.dataLayer||[];
  window.dataLayer.push({event:'Lead',form_name:'reversa_duvidas',event_id:id});
  }catch(err){status.textContent='Não foi possível confirmar o envio. Tente novamente.';}
