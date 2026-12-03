@@ -10,7 +10,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#16171a">
+<meta name="theme-color" content="#ffffff">
 <title>REVERSA | Vire o quadro</title>
 <meta name="description" content="Reversa: consultoria individual. Sessão de 90 minutos que lê o seu trabalho pelo lado de quem compra, com relatório em 24 horas úteis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -280,6 +280,31 @@ footer p{max-width:62ch}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .foto{padding:0}.foto img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}.hero-grid>*{min-width:0}.col-video{width:100%}.micro a,.faq a{text-decoration:underline}.cta[aria-disabled=true]{opacity:.65;pointer-events:none}@media(max-width:560px){.hero h1{font-size:clamp(65px,23vw,125px)}.hero .h-top,.hero .h-rest{width:100%}.play span{width:52px;height:52px}.poster p{font-size:clamp(22px,7vw,36px)}.fixa{padding-bottom:calc(12px + env(safe-area-inset-bottom));}.fixa .p small{font-size:9px}.fixa .cta{padding:12px}.fecho h2{font-size:clamp(65px,20vw,120px)}}
+
+/* Direção visual REVERSA: branco puro, contraste e miniatura original do YouTube */
+body{background:#fff;color:var(--tinta)}
+.papel{background:#fff}
+.hero,.faixa,footer,section.s:not(.verde):not(.azul){--linha:#d2d3d5;--cinza:#555a62}
+.hero .sub,.hero .sub strong{color:var(--tinta)}
+.hero .sub2,.hero .preco span{color:#454850}
+.hero .selo,.hero .quadro,.hero .quadro .k{border-color:var(--tinta)}
+.hero .quadro,.hero .quadro .k{background:#fff}
+.hero .etq,.hero .vaga{background:#f2f2ef}
+.hero .bar .mini:hover{border-color:var(--tinta)}
+.hero .cta,section.s:not(.verde):not(.azul) .cta:not(.inv){box-shadow:6px 6px 0 var(--tinta)}
+.hero .cta:hover,section.s:not(.verde):not(.azul) .cta:not(.inv):hover{box-shadow:9px 9px 0 var(--tinta)}
+.player .play{right:auto;bottom:auto;left:50%;top:50%;transform:translate(-50%,-50%)}
+.player .play span{width:64px;height:64px;box-shadow:0 0 0 6px rgba(220,42,31,.18)}
+.faixa{background:#fff}.faixa b{color:var(--tinta)}
+.verde,.azul,.fixa{color:var(--papel)}
+#le .planos,#le .plano,#metodo .perg,#metodo .perg article,#perguntas .faq{border-color:var(--tinta)}
+#le .plano p,#le .planos-nota,#metodo .perg p,#perguntas .faq p{color:#454850}
+#le .plano.fica{background:#f2f2ef}
+#le .flip-wrap .txt p,#metodo .flip-wrap .txt p{color:var(--tinta)}
+#metodo .perg .n{color:var(--vermelho)}
+@media(max-width:980px){#le .plano,#metodo .perg article{border-color:var(--tinta)}}
+@media(max-width:560px){#le .plano,#metodo .perg article{border-color:var(--tinta)!important}.player .play span{width:52px;height:52px}}
+
 </style>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MPX8FZ8X" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -329,9 +354,9 @@ footer p{max-width:62ch}
         <div class="quadro">
           <span class="k a"></span><span class="k b"></span><span class="k c"></span><span class="k d"></span>
           <div class="player" id="player">
-            <img src="https://img.youtube.com/vi/hvmX_kYAJE8/hqdefault.jpg" alt="" onerror="this.remove()">
-            <div class="poster"><small>Vídeo · 4 min</small><p>Você divulga.<br>Recebe elogios.<br><s>Mas</s>...</p></div>
-            <button class="play" id="play" aria-label="Assistir ao vídeo">Assistir<span><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3.5v17l15-8.5z"/></svg></span></button>
+            <img src="https://i.ytimg.com/vi/hvmX_kYAJE8/maxresdefault.jpg" alt="Capa do vídeo de apresentação da REVERSA" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/hvmX_kYAJE8/hqdefault.jpg'">
+            
+            <button class="play" id="play" aria-label="Assistir ao vídeo"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3.5v17l15-8.5z"/></svg></span></button>
           </div>
         </div>
         <div class="legenda-v">
